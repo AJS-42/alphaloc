@@ -37,11 +37,12 @@ Required :
 - Wires, insulating tubes/tape, soldering iron etc
 
 Housing :
-- An IP66+ box
+- An IP65+ box
 - Cheap USB-C cable, must support charge+data
-- Waterproof USB-C connector, ex. Seetronic SCCMCDF-03
+- IP65+ USB-C connector, ex. Seetronic SCCMCDF-03
 - LiPo 3.7v battery, ex. 18650
-- Waterproof SPST switch (latching), or a mini SPST switch and waterproof cover
+- IP65+ SPST switch (latching), or a mini SPST switch and waterproof cover
+- Foam etc to prevent boards, batteries and stuff from moving inside the box
   
 Optional :
 - NeoPixel LED, ex. based on WS2811
