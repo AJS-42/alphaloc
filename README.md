@@ -2,6 +2,8 @@
 
 AlphaLoc is an ESP32 application that allows embedding GPS location data directly into Sony Alpha camera photos via Bluetooth Low Energy (BLE). It acts as a bridge between a standard GPS module and your Sony camera, providing real-time geolocation tagging.
 
+This fork aims at building a small box with minimal functions.
+
 ## Features
 
 - **Automatic Geotagging**: Sends GPS coordinates (latitude, longitude, time) to the camera.
@@ -18,58 +20,34 @@ The project is set up for **PlatformIO** and currently supports:
 
 | Board | Environment | Pinout |
 |-------|-------------|--------|
-| [**DFRobot Beetle ESP32-C6**](https://wiki.dfrobot.com/SKU_DFR1117_Beetle_ESP32_C6) | `esp32c6` | GPS TX: 5, GPS RX: 4, NeoPixel: 6 |
-| [**Adafruit Feather ESP32-S3**](https://learn.adafruit.com/adafruit-esp32-s3-feather/overview)| `esp32s3` | GPS TX: 39, GPS RX: 38, NeoPixel: 6 |
+| [**SeeedStudio Xiao ESP32-C3**](https://wiki.seeedstudio.com/XIAO_ESP32C3_Getting_Started/) | `esp32c3` | GPS TX: 21, GPS RX: 20, NeoPixel: 5 (D3) |
+| [**SeeedStudio Xiao ESP32-C5**](https://wiki.seeedstudio.com/XIAO_ESP32C5_Getting_Started/) | `esp32c5` | GPS TX: 11, GPS RX: 12, NeoPixel: 7 (D3) |
+| [**SeeedStudio Xiao ESP32-C6**](https://wiki.seeedstudio.com/XIAO_ESP32C6_Getting_Started/) | `esp32c6` | GPS TX: 16, GPS RX: 17, NeoPixel: 21 (D3) |
+| [**SeeedStudio Xiao ESP32-S3**](https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/) | `esp32s3` | GPS TX: 43, GPS RX: 44, NeoPixel: 4 (D3) |
 
 You can easily adapt it to other ESP32 boards by modifying `platformio.ini`.
 
-### Displays (Optional)
-
-| Display | Environment | Wiring (Feather ESP32-S3) |
-|---------|-------------|---------------------------|
-| [Waveshare 0.49" OLED](https://www.waveshare.com/wiki/0.49inch_OLED_Module), 64x32, SSD1315, I2C | `esp32s3-compact` | SDA: 3, SCL: 4 |
-| [Waveshare 1.5" RGB OLED](https://www.waveshare.com/wiki/1.5inch_RGB_OLED_Module), 128x128, SSD1351, SPI | `esp32s3-rgb` | DIN: 35, CLK: 36, CS: 10, DC: 11, RST: 12 |
-| [Adafruit FeatherWing OLED](https://learn.adafruit.com/adafruit-oled-featherwing), 128x32, SSD1306, I2C | `esp32s3-oledwing` | SDA: 3, SCL: 4 |
-
-Do not press button B on a stacked OLED FeatherWing: it connects the status LED
-pin (6) to ground.
-
-These builds also run without the display. Connect or remove it with the power
-off; AlphaLoc looks for it once at start.
-
-Connect VCC to 3.3 V and GND to ground. Only the OLED FeatherWing has been
-tested on hardware so far.
-
 ### Parts List
 
-The following is a parts list of what I ended up with.
+Required :
+- An ESP32-C3/C5/C6/S3 board
+- GPS chip with a serial connection (we only need to connect VCC, GND and TX to our board)
+- WiFi/Bluetooth antenna for your ESP32 board, if required.
+- Coin cell (ex. CR1220) and holder for GPS memory, if not already part of the GPS board.
+- Wires, insulating tubes/tape, soldering iron etc
 
-- [Adafruit ESP32-S3 Feather](https://www.adafruit.com/product/5885), [Overview](https://learn.adafruit.com/adafruit-esp32-s3-feather/overview)
-- [Adafruit Ultimate GPS featherwing](https://learn.adafruit.com/adafruit-ultimate-gps-featherwing)
-- [SparkFun RGB LED Breakout - WS2812B](https://www.sparkfun.com/sparkfun-rgb-led-breakout-ws2812b.html)
-- [Adafruit WiFi Antenna with w.FL / MHF3 / IPEX3 Connector](https://www.adafruit.com/product/5445)
-    - This is optional if you don't have an ESP32 with a PCB antenna.
-- Mini sliding switch (8.5mm x 3.7mm, 3 pin, slider 4mm tall)
-- CR1220 coin cell for the holder on the GPS FeatherWing
-    - Strongly recommended: it keeps the time and satellite data of the GPS module while AlphaLoc is off. Without it, every power-on is a cold start, which takes 35 to 60 seconds under open sky instead of a few seconds after a short break. Check that it fits your case.
-- The antenna of a GY-GPS6MV2
-    - The FeatherWing switches to an external antenna only if it is an active one. With a passive antenna it keeps using the built-in one.
-- 18650 Battery, e.g. Panasonic NCR18650GA (3450mAh)
-- Wires, electrical tape and whatnot
+Housing :
+- An IP66+ box
+- Cheap USB-C cable, must support charge+data
+- Waterproof USB-C connector, ex. Seetronic SCCMCDF-03
+- LiPo 3.7v battery, ex. 18650
+- Waterproof SPST switch (latching), or a mini SPST switch and waterproof cover
+  
+Optional :
+- NeoPixel LED, ex. based on WS2811
+- Screen (see https://github.com/finfinack/alphaloc for details and configuration)
 
-### Models
 
-The upright cases fit the 0.49" OLED, the 1.5" RGB display or the
-[stacked 128×32 OLED FeatherWing](models/v3/README.md#wing-assembly). Start
-with the [print files and assembly guide](models/v3/README.md). There is
-also a [version with a battery](models/v3/battery/README.md) for the 1.5"
-display.
-
-The parts above were built with the older models, which have no display:
-
-- [**Holder**](models/v0/holder.3mf): Holder for the batteries, ESP32, optional wifi antenna, ...
-- [**Cover**](models/v0/cover.3mf): Cover with a press fit for the holder and room for the LED board.
-- [**Cover Large**](models/v0/cover_large.3mf): Same as cover but taller and with room for a larger, external GPS antenna.
 
 ## Usage
 
@@ -88,7 +66,7 @@ The parts above were built with the older models, which have no display:
 ### 2. Pairing with Camera
 
 1. On your Sony Alpha camera, go to **Network** -> **Bluetooth Settings**.
-2. Enable **Bluetooth Function**.
+2. Enable **Bluetooth Function**. (Make sure to disable airplane mode if needed)
 3. Select **Pairing**.
 4. AlphaLoc looks for the camera and pairs with it while this menu is open. Confirm on the camera if it asks.
 5. Once paired, go to **Location Info. Link Set.** and enable it.
@@ -98,8 +76,8 @@ AlphaLoc pairs with the first camera at any time. To pair **another** camera, or
 the same one again after deleting AlphaLoc on it, hold the
 [button](#5-buttons) for 3 seconds, or switch AlphaLoc off and on, and pair
 within the [configuration window](#6-configuration) (5 minutes by default).
-At other times it only connects to paired cameras, so that nobody nearby can pose
-as a camera and receive your location.
+At other times it only connects to paired cameras.
+Only one camera will be connected at a time. To receive GPS data on another paired camera, switch off the first one.
 
 ### 3. LED Status Codes
 
@@ -134,47 +112,10 @@ The NeoPixel LED provides a visual "heartbeat" every 5 seconds. It flashes multi
 *   🟢-🟡-🟢: Camera receives locations, GPS weak or lost and the last position still sent, battery good, normal operation (config closed).
 *   🔵-🟣-🟢: Camera connected (not bonded yet), fake GPS fixed, battery good, normal operation (config closed).
 
-### 4. Display
+### 4. Display and 5. buttons
 
-With a display, each line shows a label and its status:
+Description skipped here, see https://github.com/finfinack/alphaloc
 
-| Line | Meaning |
-|------|---------|
-| `CAM` | `OK`: receives locations. `IDLE`: accepts locations, but none was sent recently. `WAIT`: bonded, but does not accept locations. `PAIR`: connected, not bonded. `OFF`: not connected. |
-| `GPS` | `OK`, `WEAK` or `NONE`, as for the LED. `HOLD`: no fix, but the last position is still sent. `FAKE` with `ALPHALOC_FAKE_GPS=1`. |
-| `SAT` | Satellites in use. Without a fix, two numbers show the search: `3/11` means that 3 of the 11 satellites in the sky are received well (9 at most is shown). A fix needs at least 4. If the first number stays at 0, move to a place with a better view of the sky. |
-| `AGE` | Time since the last fix, in seconds (`S`) or minutes (`M`). On the 1.5" display, the dot is red once the position is too old to be sent (**Max GPS Age**). |
-| `BAT` | Battery level, `USB` on USB power with a full battery or none, or `--` without a reading. |
-| `WIFI` | `ON` while the settings can be changed. While WiFi is on, the 1.5" display and the OLED FeatherWing also show the address of the web page and, if the page needs it, the generated hotspot password (`PASS`). |
-
-The 0.49" display has room for four lines. It shows `AGE` instead of `SAT` while
-there is no fix but a last position, and `WIFI` instead of `BAT` while WiFi is on. The OLED
-FeatherWing shows the address, taking turns with the password, instead of `BAT`
-while WiFi is connected or the hotspot is on.
-
-The display goes off 30 seconds after the last status change of the camera, GPS or
-WiFi (**Display Off**, see [Configuration](#6-configuration)). The next change or
-a [button](#5-buttons) switches it on again. If it stays on longer, it gets dim
-after one minute.
-A dark display means that nothing changed; the LED still shows the status. The
-display stays on while WiFi is on. The picture moves by a few pixels over time to
-limit burn-in.
-
-If the display stops responding, AlphaLoc sets it up again every 10 seconds until
-it works. The 1.5" display cannot report faults. It is only set up again when it
-switches on.
-
-### 5. Buttons
-
-| Press | Effect |
-|-------|--------|
-| Short | Switches the display on, or makes it bright again. |
-| 3 seconds | Also opens the configuration window, as after power-on. |
-
-This works with the BOOT button of both boards and with button A of the OLED
-FeatherWing. Do not hold BOOT while switching on or resetting, because the board
-then waits for new firmware instead of starting. The other FeatherWing buttons do
-nothing; button B shares its pin with the LED.
 
 ### 6. Configuration
 
@@ -281,20 +222,7 @@ not read.
 
 #### Build-Time Secrets (Recommended)
 
-If you want to keep WiFi credentials and camera filters out of git, place them in `platformio.secrets.ini` and keep the file ignored. The build merges these flags into every environment via `platformio.ini`.
-
-Example `platformio.secrets.ini` with all supported defaults:
-
-```ini
-[secrets]
-build_flags =
-  -DALPHALOC_DEFAULT_WIFI_SSID="\"MyWifi\""
-  -DALPHALOC_DEFAULT_WIFI_PASS="\"MyPass\""
-  -DALPHALOC_DEFAULT_AP_SSID="\"AlphaLoc\""
-  -DALPHALOC_DEFAULT_AP_PASS="\"AlphaLocPass\""
-  -DALPHALOC_DEFAULT_CAMERA_NAME_PREFIX="\"SonyA7\""
-  -DALPHALOC_DEFAULT_CAMERA_MAC_PREFIX="\"AA:BB:CC\""
-```
+If you want to keep WiFi credentials and camera filters out of git, place them in `platformio.secrets.ini` and keep the file ignored. The build merges these flags into every environment via `platformio.ini`. Use the template in platformio.secrets_TEMPLATE.ini.
 
 These values are used as defaults on first boot (or after a factory reset) and can still be changed later via the WiFi or BLE config UIs.
 
@@ -457,8 +385,9 @@ Check `platformio.ini` for build flags and pin definitions.
 ```ini
 ; Example Override
 build_flags =
-  -DGPS_UART_TX_PIN=5
-  -DGPS_UART_RX_PIN=4
+  -D GPS_UART_TX_PIN=5
+  -D GPS_UART_RX_PIN=4
+  -D GPS_UART_NUM=UART_NUM_0
 ```
 
 ### Build Environments
@@ -505,6 +434,7 @@ You can customize the firmware behavior using these compilation flags in `platfo
 | `GPS_UART_TX_PIN` | TX Pin for GPS Serial (Connects to GPS RX). | (Board dependent) |
 | `GPS_UART_RX_PIN` | RX Pin for GPS Serial (Connects to GPS TX). | (Board dependent) |
 | `GPS_UART_BAUD` | Baud rate of the GPS module. | `9600` |
+| `GPS_UART_NUM` | Select on which UART device of the ESP32 the GPS is connected to (UART_NUM_0-...-UART_NUM_3). | `UART_NUM_0` |
 | `ALPHALOC_STEMMA_QT_DISABLE_PIN` | Pin that switches off the power of an unused STEMMA QT connector. Do not set it on the Feather ESP32-S3 (pin 7), where the battery monitor needs that power. | (Unset) |
 | `ALPHALOC_LIGHT_SLEEP` | Experimental, do not enable: GPS data is lost while the chip sleeps. | `0` |
 | `ALPHALOC_FACTORY_RESET` | If set to `1`, allows erasing NVS when initialization requires it, losing saved settings and bonds. Without it, AlphaLoc then runs with the default settings and without the config window. | Undefined |
