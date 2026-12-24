@@ -50,7 +50,10 @@
 #include "wifi_web.h"
 #endif
 
+
+#ifndef GPS_UART_NUM
 #define GPS_UART_NUM UART_NUM_1
+#endif
 #ifndef GPS_UART_TX_PIN
 #error "GPS_UART_TX_PIN must be set via build_flags"
 #endif
